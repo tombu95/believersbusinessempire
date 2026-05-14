@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Believers Business Empire – Digital Skills Training</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold:    #C9A84C;
+    --gold-lt: #E8CC7A;
+    --deep:    #0A1628;
+    --navy:    #102040;
+    --slate:   #1E3255;
+    --white:   #F9F6EF;
+    --muted:   #A8B4C8;
+    --accent:  #3A7BD5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  /* Geometric background rings */
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+    pointer-events: none;
+  }
+  .ring-1 { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulse 6s ease-in-out infinite; }
+  .ring-2 { width: 900px; height: 900px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulse 6s ease-in-out infinite 1s; }
+  .ring-3 { width: 1200px; height: 1200px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulse 6s ease-in-out infinite 2s; }
+
+  /* Gold diagonal gradient splash */
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -55%);
+    pointer-events: none;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: translate(-50%,-50%) scale(1); }
+    50%       { opacity: 0.8; transform: translate(-50%,-50%) scale(1.02); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.06;
+    max-width: 800px;
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-tagline {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.55s forwards;
+  }
+  .hero-desc {
+    max-width: 520px;
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #B8C8DC;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.85s forwards;
+  }
+  .badge {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-lt);
+    padding: 0.4rem 1rem;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--gold);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    box-shadow: 0 0 30px rgba(201,168,76,0.25);
+  }
+  .btn-primary:hover {
+    background: var(--gold-lt);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(201,168,76,0.4);
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    padding: 1rem 2.2rem;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; z-index: 1; }
+
+  .section-wrap { max-width: 1140px; margin: 0 auto; padding: 6rem 2rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--muted);
+    max-width: 560px;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--navy);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .stats-inner {
+    max-width: 1140px; margin: 0 auto; padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    text-align: center;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  /* ── COHORT BANNER ── */
+  .cohort-banner {
+    background: linear-gradient(135deg, var(--slate) 0%, var(--navy) 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 2.5rem 3rem;
+    margin-bottom: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cohort-banner::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--gold);
+  }
+  .cohort-info {}
+  .cohort-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .cohort-dates {
+    font-size: 0.9rem;
+    color: var(--gold-lt);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+  .cohort-venue {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+  .cohort-early {
+    background: var(--gold);
+    color: var(--deep);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── COURSES GRID ── */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .course-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .course-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,168,76,0.3);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  }
+  .course-card:hover::before { opacity: 1; }
+  .course-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .course-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .course-meta {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .course-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2px;
+  }
+  .tag-price {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-lt);
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+  .tag-duration {
+    background: rgba(58,123,213,0.12);
+    color: #7AACF0;
+    border: 1px solid rgba(58,123,213,0.2);
+  }
+  .course-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── DISCOUNT CARDS ── */
+  .discount-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .discount-card {
+    background: var(--slate);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+  }
+  .discount-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .discount-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .discount-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .discount-hot {
+    position: absolute; top: -10px; right: 16px;
+    background: #D4380D;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    border-radius: 2px;
+  }
+
+  /* ── LINKS ── */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+  .link-card {
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 1.6rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-decoration: none;
+    transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  }
+  .link-card:hover {
+    border-color: rgba(201,168,76,0.4);
+    background: var(--slate);
+    transform: translateX(4px);
+  }
+  .link-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .link-icon.gold  { background: rgba(201,168,76,0.15); }
+  .link-icon.blue  { background: rgba(58,123,213,0.15); }
+  .link-icon.green { background: rgba(50,180,100,0.15); }
+  .link-icon.purple{ background: rgba(130,80,220,0.15); }
+  .link-text {}
+  .link-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .link-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .link-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 1.1rem;
+    transition: color 0.25s, transform 0.25s;
+  }
+  .link-card:hover .link-arrow {
+    color: var(--gold);
+    transform: translateX(4px);
+  }
+
+  /* ── TRAINING MODES ── */
+  .modes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .mode-card {
+    background: var(--navy);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .mode-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .mode-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .mode-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .mode-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+  .mode-features {
+    list-style: none;
+    margin-top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .mode-features li {
+    font-size: 0.83rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .mode-features li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.65rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+  .contact-bullet {
+    width: 36px; height: 36px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .contact-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+  .contact-val {
+    font-size: 0.95rem;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  /* ── REGISTRATION PANEL ── */
+  .reg-panel {
+    background: linear-gradient(135deg, var(--slate), var(--navy));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .reg-panel::after {
+    content: 'BBE';
+    position: absolute; bottom: -1rem; right: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.05);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .reg-panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .reg-panel-sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+  .reg-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .reg-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .step-num {
+    min-width: 24px; height: 24px;
+    background: var(--gold);
+    color: var(--deep);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+    margin: 0 2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(201,168,76,0.12);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+  .footer-tagline {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .footer-links a {
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(168,180,200,0.5);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+    .modes-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (max-width: 600px) {
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+    .cohort-banner { padding: 1.8rem; flex-direction: column; }
+    .section-wrap { padding: 4rem 1.2rem; }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">BBE<span> Training</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#links">Quick Links</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn-primary" href="#register" style="padding:0.7rem 1.5rem;font-size:0.78rem;">Register Now</a>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero" id="about">
+  <div class="hero-glow"></div>
+  <div class="hero-ring ring-1"></div>
+  <div class="hero-ring ring-2"></div>
+  <div class="hero-ring ring-3"></div>
+
+  <p class="hero-eyebrow">Believers Business Empire</p>
+  <h1 class="hero-title">Digital <em>Skills</em><br>Training Centre</h1>
+  <p class="hero-tagline">Smart Solutions for Smart Work</p>
+  <p class="hero-desc">
+    Build industry-ready digital skills with Ghana's forward-thinking training centre.
+    Practical. Professional. Purposeful.
+  </p>
+  <div class="hero-badges">
+    <span class="badge">🏛 UBIDS Campus, Wa</span>
+    <span class="badge">📅 June 1 – July 31, 2026</span>
+    <span class="badge">⚡ First 10 get 70% off</span>
+    <span class="badge">💻 Physical &amp; Online</span>
+  </div>
+  <div class="hero-cta">
+    <a class="btn-primary" href="https://forms.gle/REGISTRATION_FORM_LINK" target="_blank">
+      ✦ Register Now — GH₵50
+    </a>
+    <a class="btn-secondary" href="#courses">View Courses ↓</a>
+  </div>
+</header>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num">8</div>
+      <div class="stat-label">Courses Available</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Months of Training</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">70%</div>
+      <div class="stat-label">Early-Bird Discount</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">GH₵50</div>
+      <div class="stat-label">Registration Fee</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── COURSES ── -->
+<section id="courses">
+  <div class="section-wrap">
+    <p class="section-label reveal">What We Teach</p>
+    <h2 class="section-title reveal">Our Courses</h2>
+    <p class="section-body reveal">
+      Each course is designed for real-world application — whether you're a student,
+      professional, or entrepreneur ready to level up.
+    </p>
+
+    <div class="cohort-banner reveal" style="margin-top:2.5rem;">
+      <div class="cohort-info">
+        <div class="cohort-title">2026 Group Training Cohort</div>
+        <div class="cohort-dates">1st June 2026 – 31st July 2026</div>
+        <div class="cohort-venue">📍 UBIDS Campus, Wa &nbsp;|&nbsp; Also available online</div>
+      </div>
+      <span class="cohort-early">⚡ First 10 Students – 70% Off</span>
+    </div>
+
+    <div class="courses-grid reveal">
+
+      <div class="course-card">
+        <span class="course-icon">📊</span>
+        <div class="course-name">PowerPoint Presentation Design</div>
+        <div class="course-meta">
+          <span class="course-tag tag-price">GH₵500</span>
+          <span class="course-tag tag-duration">2 Weeks</span>
+        </div>
+        <p class="course-desc">Create professional, visually compelling presentations that communicate ideas with impact.</p>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">📗</span>
+        <div class="course-name">Microsoft Excel Basics</div>
+        <div class="course-meta">
+          <span class="course-tag tag-price">GH₵500</span>
+          <span class="course-tag tag-duration">3 Weeks</span>
+        </div>
+        <p class="course-desc">Master spreadsheets, formulas, and data organisation for everyday work and business tasks.</p>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">📈</span>
+        <div class="course-name">Advanced Excel</div>
+        <div class="course-meta">
+          <span class="course-tag tag-price">GH₵700</span>
+          <span class="course-tag tag-duration">4 Weeks</span>
+        </div>
+        <p class="course-desc">Pivot tables, advanced formulas, dashboards, and data analysis for power users.</p>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">📝</span>
+        <div class="course-name">Assignment &amp; Report Formatting</div>
+        <div class="course-meta">
+          <span class="course-tag tag-price">GH₵400</span>
+          <span class="course-tag tag-duration">2 Weeks</span>
+        </div>
+        <p class="course-desc">Format academic and professional documents to the highest standards with Microsoft Word.</p>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">📄</span>
+        <div class="course-name">CV / Resume Design</div>
+        <div class="course-meta">
+          <span class="course-tag tag-price">GH₵300</span>
+          <span class="course-tag tag-duration">1 Week</span>
+        </div>
+        <p class="course-desc">Build a standout CV that gets you noticed — structured, polished, and job-ready.</p>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🖥️</span>
+        <div class="course-name">Computer Fundamentals</div>
+        <div class="course-meta">
+          <span class="course-tag tag-price">GH₵500</span>
+          <span class="course-tag tag-duration">3 Weeks</span>
+        </div>
+        <p class="course-desc">Solid foundation in computer operations, file management, internet use, and productivity software.</p>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">🌐</span>
+        <div class="course-name">Freelancing &amp; Online Work Basics</div>
+        <div class="course-meta">
+          <span class="course-tag tag-price">GH₵600</span>
+          <span class="course-tag tag-duration">4 Weeks</span>
+        </div>
+        <p class="course-desc">Start earning online — discover platforms, build your profile, and land your first client.</p>
+      </div>
+
+      <div class="course-card">
+        <span class="course-icon">⌨️</span>
+        <div class="course-name">Data Entry Skills</div>
+        <div class="course-meta">
+          <span class="course-tag tag-price">GH₵500</span>
+          <span class="course-tag tag-duration">3 Weeks</span>
+        </div>
+        <p class="course-desc">Speed, accuracy, and best practices for data entry work — essential for modern administrative roles.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── PRICING / DISCOUNTS ── -->
+<section id="pricing">
+  <div class="section-wrap">
+    <p class="section-label reveal">Affordable &amp; Flexible</p>
+    <h2 class="section-title reveal">Pricing &amp; Discounts</h2>
+    <p class="section-body reveal">
+      We believe in making digital skills accessible. The more you learn,
+      the more you save. Registration fee is GH₵50 (one-time).
+    </p>
+
+    <div class="discount-grid reveal">
+      <div class="discount-card">
+        <span class="discount-hot">🔥 Limited</span>
+        <div class="discount-num">70%</div>
+        <div class="discount-title">Early-Bird Special</div>
+        <div class="discount-desc">Exclusively for the first 10 registered students. This replaces all other discounts.</div>
+      </div>
+      <div class="discount-card">
+        <div class="discount-num">15%</div>
+        <div class="discount-title">Full Package</div>
+        <div class="discount-desc">Enrol in all 8 courses and receive a flat 15% discount on the total fee.</div>
+      </div>
+      <div class="discount-card">
+        <div class="discount-num">3%</div>
+        <div class="discount-title">Per Extra Course</div>
+        <div class="discount-desc">Select 2+ courses and earn 3% off for each additional course, up to 14% maximum.</div>
+      </div>
+    </div>
+
+    <!-- Pricing example table -->
+    <div style="margin-top:3rem;background:var(--navy);border:1px solid rgba(201,168,76,0.15);border-radius:4px;overflow:hidden;" class="reveal">
+      <div style="padding:1.5rem 2rem;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div style="font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;">Example: How Discounts Work</div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
+          <thead>
+            <tr style="background:rgba(201,168,76,0.08);">
+              <th style="padding:0.9rem 1.5rem;text-align:left;color:var(--gold);font-weight:600;letter-spacing:0.07em;font-size:0.75rem;text-transform:uppercase;">Courses</th>
+              <th style="padding:0.9rem 1.5rem;text-align:center;color:var(--gold);font-weight:600;letter-spacing:0.07em;font-size:0.75rem;text-transform:uppercase;">Discount</th>
+              <th style="padding:0.9rem 1.5rem;text-align:right;color:var(--gold);font-weight:600;letter-spacing:0.07em;font-size:0.75rem;text-transform:uppercase;">Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-top:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:0.8rem 1.5rem;color:var(--white);">1 course</td>
+              <td style="padding:0.8rem 1.5rem;text-align:center;color:var(--muted);">0%</td>
+              <td style="padding:0.8rem 1.5rem;text-align:right;color:var(--muted);">Standard price</td>
+            </tr>
+            <tr style="border-top:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);">
+              <td style="padding:0.8rem 1.5rem;color:var(--white);">2 courses</td>
+              <td style="padding:0.8rem 1.5rem;text-align:center;color:var(--gold-lt);">3%</td>
+              <td style="padding:0.8rem 1.5rem;text-align:right;color:var(--muted);">(2–1) × 3%</td>
+            </tr>
+            <tr style="border-top:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:0.8rem 1.5rem;color:var(--white);">5 courses</td>
+              <td style="padding:0.8rem 1.5rem;text-align:center;color:var(--gold-lt);">12%</td>
+              <td style="padding:0.8rem 1.5rem;text-align:right;color:var(--muted);">(5–1) × 3%</td>
+            </tr>
+            <tr style="border-top:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);">
+              <td style="padding:0.8rem 1.5rem;color:var(--white);">All 8 courses</td>
+              <td style="padding:0.8rem 1.5rem;text-align:center;color:var(--gold-lt);">15%</td>
+              <td style="padding:0.8rem 1.5rem;text-align:right;color:var(--muted);">Full package bonus</td>
+            </tr>
+            <tr style="border-top:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:0.8rem 1.5rem;color:var(--gold);font-weight:600;">First 10 students (any)</td>
+              <td style="padding:0.8rem 1.5rem;text-align:center;color:var(--gold);font-weight:700;">70%</td>
+              <td style="padding:0.8rem 1.5rem;text-align:right;color:var(--gold);">Replaces all others</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TRAINING MODES ── -->
+<section id="training">
+  <div class="section-wrap">
+    <p class="section-label reveal">Choose Your Path</p>
+    <h2 class="section-title reveal">Training Modes</h2>
+    <p class="section-body reveal">
+      Whether you prefer the energy of a physical classroom or the flexibility of online learning,
+      BBE has a format that works for you.
+    </p>
+
+    <div class="modes-grid reveal">
+      <div class="mode-card">
+        <div class="mode-number">01</div>
+        <div class="mode-icon">🏫</div>
+        <div class="mode-title">Physical Classes</div>
+        <p class="mode-desc">Face-to-face sessions at UBIDS Campus, Wa. Hands-on support, peer collaboration, and direct instructor access.</p>
+        <ul class="mode-features">
+          <li>In-person instructor guidance</li>
+          <li>Collaborative classroom environment</li>
+          <li>Practical lab sessions</li>
+          <li>Group Training or One-on-One</li>
+        </ul>
+      </div>
+      <div class="mode-card">
+        <div class="mode-number">02</div>
+        <div class="mode-icon">💻</div>
+        <div class="mode-title">Online Classes</div>
+        <p class="mode-desc">Live sessions via Google Meet. Learn from anywhere in Ghana — same quality, same certificate, total flexibility.</p>
+        <ul class="mode-features">
+          <li>Google Meet link sent on registration</li>
+          <li>Recorded sessions for review</li>
+          <li>Digital assignment submission</li>
+          <li>Group Training or One-on-One</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── QUICK LINKS ── -->
+<section id="links">
+  <div class="section-wrap">
+    <p class="section-label reveal">Your Student Portal</p>
+    <h2 class="section-title reveal">Quick Links</h2>
+    <p class="section-body reveal">
+      Everything you need as a BBE student, all in one place.
+      Bookmark this page for easy access.
+    </p>
+
+    <div class="links-grid reveal">
+
+      <a class="link-card" href="https://forms.gle/REGISTRATION_FORM_LINK" target="_blank">
+        <div class="link-icon gold">📋</div>
+        <div class="link-text">
+          <div class="link-label">Step 1</div>
+          <div class="link-name">Registration Form</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://forms.gle/ATTENDANCE_FORM_LINK" target="_blank">
+        <div class="link-icon green">✅</div>
+        <div class="link-text">
+          <div class="link-label">Daily</div>
+          <div class="link-name">Attendance Clock-In</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://forms.gle/ASSIGNMENT_FORM_LINK" target="_blank">
+        <div class="link-icon blue">📤</div>
+        <div class="link-text">
+          <div class="link-label">Coursework</div>
+          <div class="link-name">Assignment Submission</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://meet.google.com/MEET_LINK" target="_blank">
+        <div class="link-icon purple">📹</div>
+        <div class="link-text">
+          <div class="link-label">Online Students</div>
+          <div class="link-name">Google Meet Classroom</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://drive.google.com/MATERIALS_LINK" target="_blank">
+        <div class="link-icon gold">📂</div>
+        <div class="link-text">
+          <div class="link-label">Resources</div>
+          <div class="link-name">Course Materials</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+      <a class="link-card" href="https://wa.me/233XXXXXXXXX" target="_blank">
+        <div class="link-icon green">💬</div>
+        <div class="link-text">
+          <div class="link-label">Support</div>
+          <div class="link-name">WhatsApp Us</div>
+        </div>
+        <span class="link-arrow">→</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── CONTACT + REGISTER ── -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-grid">
+
+      <!-- LEFT: Contact Info -->
+      <div>
+        <p class="section-label reveal">Find Us</p>
+        <h2 class="section-title reveal">Contact &amp; Location</h2>
+
+        <div class="contact-items">
+          <div class="contact-item reveal">
+            <div class="contact-bullet">📍</div>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-val">UBIDS Campus, Wa<br>Upper West Region, Ghana</div>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-bullet">📞</div>
+            <div>
+              <div class="contact-label">Phone / WhatsApp</div>
+              <div class="contact-val">+233 XX XXX XXXX</div>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-bullet">✉️</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-val">admin@believersempire.com</div>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-bullet">🕒</div>
+            <div>
+              <div class="contact-label">Office Hours</div>
+              <div class="contact-val">Monday – Friday: 8:00 AM – 5:00 PM<br>Saturday: 9:00 AM – 1:00 PM</div>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-bullet">💳</div>
+            <div>
+              <div class="contact-label">Payment (MoMo)</div>
+              <div class="contact-val">0XX XXX XXXX — Believers Business Empire<br><span style="font-size:0.8rem;color:var(--muted);">Keep your transaction reference for registration</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Registration Panel -->
+      <div id="register">
+        <div class="reg-panel reveal">
+          <div class="reg-panel-title">Ready to Register?</div>
+          <p class="reg-panel-sub">
+            Registration is simple. Pay the GH₵50 registration fee via MoMo,
+            then complete the form below. Your Student ID and full details
+            will be sent to your email instantly.
+          </p>
+          <ol class="reg-steps">
+            <li class="reg-step">
+              <span class="step-num">1</span>
+              <span>Send GH₵50 registration fee via Mobile Money to <strong style="color:var(--white);">0XX XXX XXXX</strong></span>
+            </li>
+            <li class="reg-step">
+              <span class="step-num">2</span>
+              <span>Note your MoMo transaction reference number</span>
+            </li>
+            <li class="reg-step">
+              <span class="step-num">3</span>
+              <span>Click <em>Register Now</em> and complete the form — takes under 3 minutes</span>
+            </li>
+            <li class="reg-step">
+              <span class="step-num">4</span>
+              <span>Receive your Student ID, fee breakdown, and all links via email</span>
+            </li>
+          </ol>
+          <a class="btn-primary" href="https://forms.gle/REGISTRATION_FORM_LINK" target="_blank" style="display:block;text-align:center;width:100%;">
+            ✦ Open Registration Form
+          </a>
+          <p style="font-size:0.75rem;color:var(--muted);text-align:center;margin-top:1rem;">
+            Secure · Instant confirmation · First 10 students save 70%
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Believers Business Empire</div>
+  <div class="footer-tagline">Smart Solutions for Smart Work</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#links">Student Links</a>
+    <a href="#contact">Contact</a>
+    <a href="https://forms.gle/REGISTRATION_FORM_LINK" target="_blank">Register</a>
+  </div>
+  <div class="footer-copy">© 2026 Believers Business Empire · UBIDS Campus, Wa, Ghana · All rights reserved.</div>
+</footer>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── STAGGER CHILDREN in grids ──
+  document.querySelectorAll('.courses-grid, .discount-grid, .links-grid, .stats-inner').forEach(grid => {
+    grid.querySelectorAll('.course-card, .discount-card, .link-card, .stat-item').forEach((card, i) => {
+      card.style.transitionDelay = (i * 0.08) + 's';
+    });
+  });
+</script>
+
+</body>
+</html>
